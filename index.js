@@ -52,6 +52,15 @@ const commands = [
                 .addChoice('United Kingdom', 'uk')
                 .addChoice('Germany', 'germany')
                 .addChoice('United States of America', 'america')
+                .addChoice('China', 'china')
+                .addChoice('Egypt', 'egypt')
+                .addChoice('England', 'england')
+                .addChoice('France', 'france')
+                .addChoice('Kiribati', 'kiribati')
+                .addChoice('Poland', 'poland')
+                .addChoice('Sweden', 'sweden')
+                .addChoice('Vietnam', 'vietnam')
+                .addChoice('Belgium', 'belgium')
                 .addChoice('Russia', 'russia'))
         .addIntegerOption(option =>
             option.setName('opacity')
@@ -61,8 +70,6 @@ const commands = [
 	.map(command => command.toJSON());
 
 const rest = new REST({ version: '9' }).setToken(token);
-
-registerSlashCommands()
 
 client.once('ready', () => {
 	console.log('Ready!');
@@ -114,4 +121,5 @@ client.on('interactionCreate', async interaction => {
 
 client.login(token).then(client => {
     updatePresence(client);
+    registerSlashCommands()
 })
