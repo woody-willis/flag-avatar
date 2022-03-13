@@ -33,6 +33,10 @@ function registerSlashCommands() {
   }, 60000);
 }
 
+function updatePresence(clientId) {
+    client.user.setActivity("/flagify", {type: "LISTENING"});
+}
+
 // Create a new client instance
 const client = new Client({ intents: [Intents.FLAGS.GUILDS] });
 
@@ -108,4 +112,6 @@ client.on('interactionCreate', async interaction => {
 	}
 });
 
-client.login(token);
+client.login(token).then(client => {
+    updatePresence(client);
+})
