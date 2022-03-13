@@ -23,7 +23,7 @@ function delete_image(name){
 }
 
 function registerSlashCommands() {
-    client.guilds.cache.forEach(function (guildId, index) {
+    client.guilds.cache.map(guild => guild.id).forEach(function (guildId, index) {
     rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: commands })
         .then(() => console.log('Successfully registered application commands. ID: ' + guildId))
         .catch(console.error);
