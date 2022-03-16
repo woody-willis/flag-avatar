@@ -7,6 +7,10 @@ var Jimp = require('jimp');
 var fs = require('fs'),
     request = require('request');
 
+process.on('uncaughtException', function (err) {
+  console.log('Caught exception: ', err);
+});
+
 var download = function(uri, filename, callback){
   request.head(uri, function(err, res, body){
       if (err) throw err;
